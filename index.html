@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Editorial - Geological Mood</title>
+    <meta name="description" content="Luxury editorial UI, minimal and raw.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <style>
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
+
+/* Lenis Base Styles */
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* Wrapper to flip the entire site */
+.content-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    transform-origin: center center;
+    transition: background 0.5s ease;
+}
+
+/* Film Grain Noise */
+.grain-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Magic Canvas (Bubbles & Sparkles) */
+#magic-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1; 
+}
+
+/* Background Sparkles Canvas */
+#sparkle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9998; 
+}
+
+/* Navigation Bar */
+.navbar {
+    position: fixed;
+    top: clamp(1rem, 3vw, 1.5rem);
+    left: 0;
+    width: 100%;
+    padding: 0 clamp(1.25rem, 4vw, 2rem);
+    z-index: 1000;
+    font-family: 'Syne', sans-serif;
+    pointer-events: none;
+}
+
+.nav-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+}
+
+#fuzzy-logo {
+    cursor: pointer;
+    display: block;
+    margin: -15px; 
+    max-width: 65vw; 
+}
+
+/* Asymmetric Hero Grid */
+.editorial-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: clamp(6rem, 15vw, 8rem) clamp(1.5rem, 5vw, 4rem) clamp(4rem, 10vw, 4rem);
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.content-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 90vw;
+}
+
+.accent-mono {
+    font-family: 'Syne', sans-serif;
+    color: #c5a358;
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.headline {
+    font-size: clamp(2.5rem, 9vw, 9rem); 
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    color: var(--text-color);
+    letter-spacing: -1px;
+    text-shadow: 0 4px 24px rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.05);
+    -webkit-box-reflect: below -5px linear-gradient(transparent 40%, rgba(0, 0, 0, 0.15));
+    perspective: 1000px;
+}
+
+.headline .char {
+    display: inline-block;
+    opacity: 0.5;
+    filter: blur(5px);
+    animation: fadeBlurIn 1.5s ease-out forwards, reflectFlip 4s infinite cubic-bezier(0.45, 0, 0.55, 1);
+    transform-style: preserve-3d;
+}
+
+@keyframes fadeBlurIn {
+    100% { opacity: 1; filter: blur(0); }
+}
+
+@keyframes reflectFlip {
+    0%, 20%, 100% { 
+        transform: rotateX(0deg); 
+        color: var(--text-color, #0d0d0d); 
+    }
+    50%, 70% { 
+        transform: rotateX(150deg) translateY(5px); 
+        color: #b20710; 
+        text-shadow: 0 0 15px rgba(178, 7, 16, 0.8);
+    }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: clamp(1.5rem, 4vw, 3rem);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0.7;
+}
+
+.scroll-indicator .text {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.scroll-indicator .arrow {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--text-color);
+    border-bottom: 2px solid var(--text-color);
+    transform: rotate(45deg);
+    animation: arrowDrop 2s ease-in-out infinite;
+    margin-top: 5px;
+}
+
+@keyframes arrowDrop {
+    0% { transform: translateY(-5px) rotate(45deg); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(15px) rotate(45deg); opacity: 0; }
+}
+
+/* Social Bar */
+.social-bar {
+    position: fixed;
+    bottom: 6rem;
+    left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    z-index: 100;
+}
+
+.social-bar a {
+    font-family: 'Syne', sans-serif;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+    .social-bar a:hover { color: #c5a358; }
+}
+
+/* Staggered Menu Component */
+.staggered-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.staggered-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateX(100%);
+    transition: transform 0.6s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+.staggered-layer.layer-1 { background: linear-gradient(135deg, #2c0b0b 0%, #0d0d0d 100%); z-index: 1; transition-delay: 0.2s; }
+.staggered-layer.layer-2 { background: #c5a358; z-index: 2; transition-delay: 0.1s; }
+.staggered-layer.main-layer {
+    background: var(--bg-color);
+    z-index: 3;
+    transition-delay: 0s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(2rem, 5vw, 4rem) 1.5rem;
+    pointer-events: auto;
+    overflow-y: auto; 
+}
+
+.staggered-menu.active { pointer-events: auto; }
+.staggered-menu.active .staggered-layer.layer-1 { transform: translateX(0); transition-delay: 0s; }
+.staggered-menu.active .staggered-layer.layer-2 { transform: translateX(0); transition-delay: 0.1s; }
+.staggered-menu.active .staggered-layer.main-layer { transform: translateX(0); transition-delay: 0.2s; }
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    list-style: none;
+    gap: clamp(0.5rem, 2vh, 1.25rem);
+    width: 100%;
+}
+
+.nav-item {
+    position: relative;
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.4s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+.staggered-menu.active .nav-item { opacity: 1; transform: translateX(0); }
+.staggered-menu.active .nav-item:nth-child(1) { transition-delay: 0.4s; }
+.staggered-menu.active .nav-item:nth-child(2) { transition-delay: 0.5s; }
+.staggered-menu.active .nav-item:nth-child(3) { transition-delay: 0.6s; }
+.staggered-menu.active .nav-item:nth-child(4) { transition-delay: 0.7s; }
+.staggered-menu.active .nav-item:nth-child(5) { transition-delay: 0.8s; }
+.staggered-menu.active .nav-item:nth-child(6) { transition-delay: 0.9s; }
+.staggered-menu.active .nav-item:nth-child(7) { transition-delay: 1.0s; }
+.staggered-menu.active .nav-item:nth-child(8) { transition-delay: 1.1s; }
+.staggered-menu.active .nav-item:nth-child(9) { transition-delay: 1.2s; }
+.staggered-menu.active .nav-item:nth-child(10) { transition-delay: 1.3s; }
+.staggered-menu.active .nav-item:nth-child(11) { transition-delay: 1.4s; }
+
+.nav-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: clamp(1rem, min(4.5vw, 3vh), 2rem); 
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.nav-link .num {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(0.5rem, min(1.2vw, 1.5vh), 0.8rem);
+    font-weight: 600;
+    opacity: 0.3;
+    transform: translateY(-0.15rem);
+}
+
+.nav-link.active { color: #c5a358; }
+
+@media (hover: hover) {
+    .nav-link:hover { color: #c5a358; }
+}
+
+.nav-socials {
+    margin-top: clamp(2rem, 6vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+.staggered-menu.active .nav-socials {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 1.5s;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+    .social-link:hover { color: #c5a358; }
+}
+
+.flight-btn {
+    font-family: 'Syne', sans-serif;
+    display: inline-block;
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid #c5a358;
+    background-color: #c5a358;
+    color: #0d0d0d;
+    text-decoration: none;
+    font-size: clamp(0.75rem, 2vw, 0.875rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    text-align: center;
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .flight-btn:hover {
+        background: transparent;
+        color: #c5a358;
+    }
+    .content-wrapper.flipped .flight-btn:hover {
+        background-color: transparent;
+        color: #c5a358;
+    }
+}
+
+.content-wrapper.flipped .flight-btn {
+    border-color: #c5a358;
+    color: #0d0d0d;
+    background-color: #c5a358;
+}
+
+.nav-toggle {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 8px;
+    z-index: 1001;
+    transition: transform 0.4s ease;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.hamburger {
+    height: 2px;
+    background: var(--text-color);
+    transition: all 0.4s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+.content-wrapper.flipped .hamburger { background: #f2f0e9; } 
+
+.hamburger:nth-child(1) { width: 30px; }
+.hamburger:nth-child(2) { width: 20px; }
+.nav-toggle.active .hamburger:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.nav-toggle.active .hamburger:nth-child(2) { transform: translateY(-5px) rotate(-45deg); width: 30px; }
+
+@media (hover: hover) {
+    .nav-toggle:hover .hamburger:nth-child(2) { width: 30px; }
+    .nav-toggle.active:hover { transform: rotate(90deg); }
+}
+
+/* Chapter Sections */
+.scroll-zoom-section {
+    will-change: transform;
+}
+
+.chapter-section {
+    padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 8vw, 6rem);
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: center;
+}
+
+.chapter-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.chapter-num {
+    font-family: 'Syne', sans-serif;
+    color: #c5a358;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.chapter-line {
+    height: 1px;
+    width: 40px;
+    background-color: var(--text-color);
+}
+.content-wrapper.flipped .chapter-line { background-color: #f2f0e9; }
+
+.chapter-title {
+    font-size: clamp(2rem, 7.5vw, 4.5rem); 
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+    color: var(--text-color);
+    letter-spacing: -1px;
+}
+.content-wrapper.flipped .chapter-title { color: #f2f0e9; }
+
+.chapter-text {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    line-height: 1.8;
+    font-weight: 400;
+    max-width: 100%;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.chapter-image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 120%;
+    background-color: transparent;
+    overflow: hidden;
+    border-top-right-radius: clamp(40px, 8vw, 80px);
+}
+
+.chapter-image-wrapper img {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse, black 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse, black 60%, transparent 100%);
+}
+
+
+/* Horizontal Story Section - Marquee Style */
+.horizontal-scroll-section {
+    padding: clamp(5rem, 15vw, 10rem) 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--bg-color);
+    color: var(--text-color);
+    position: relative;
+    z-index: 10;
+    transition: background 0.5s ease;
+}
+.content-wrapper.flipped .horizontal-scroll-section { background-color: transparent; color: #f2f0e9; }
+
+.story-flex-row {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    will-change: transform;
+}
+
+.story-text {
+    font-size: clamp(3.5rem, 8vw, 12rem);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    animation: subtleGlitchGlow 5s infinite;
+}
+.content-wrapper.flipped .story-text { color: #f2f0e9; }
+
+@keyframes subtleGlitchGlow {
+    0%, 92%, 100% {
+        text-shadow: 0 0 15px rgba(13, 13, 13, 0.15);
+        transform: translate(0) skewX(0);
+    }
+    94% {
+        text-shadow: -4px 0 15px rgba(220, 20, 60, 0.8), 4px 0 15px rgba(0, 191, 255, 0.8);
+        transform: translate(-2px, 1px) skewX(2deg);
+    }
+    96% {
+        text-shadow: 4px 0 15px rgba(220, 20, 60, 0.8), -4px 0 15px rgba(0, 191, 255, 0.8);
+        transform: translate(2px, -1px) skewX(-2deg);
+    }
+}
+
+/* Interactive Card Stack */
+.stack-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.stack-container {
+    position: relative;
+    width: 100%;
+    max-width: min(80vw, 320px); 
+    aspect-ratio: 3/4; 
+    min-height: 340px; 
+    margin: clamp(2rem, 8vw, 4rem) auto 0;
+    z-index: 10;
+    perspective: 1000px;
+}
+
+.stack-card {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.4));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: clamp(0.75rem, 3vw, 1rem) clamp(0.75rem, 3vw, 1rem) clamp(3.5rem, 12vw, 4.5rem) clamp(0.75rem, 3vw, 1rem);
+    border: 1px solid var(--glass-border, rgba(13, 13, 13, 0.15));
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+    transform-origin: center bottom;
+    border-radius: 12px;
+}
+
+.content-wrapper.flipped .stack-card { background: rgba(0, 0, 0, 0.4); border-color: rgba(255,255,255,0.1); color: #f2f0e9; }
+
+.stack-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse, black 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse, black 60%, transparent 100%);
+}
+
+.stack-card .caption {
+    position: absolute;
+    bottom: clamp(1rem, 4vw, 1.5rem);
+    left: 0; width: 100%;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: clamp(0.75rem, 3vw, 0.9rem);
+}
+
+.cycle-text {
+    text-align: center; 
+    margin: clamp(5rem, 15vw, 6rem) auto 0 !important; 
+    font-size: clamp(0.7rem, 2vw, 0.85rem); 
+    opacity: 0.6;
+    position: relative;
+    z-index: 20;
+    font-weight: 800;
+}
+
+/* Timeline Section */
+.timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 2rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+    width: 100%;
+}
+.timeline-card {
+    border: 1px solid var(--glass-border, rgba(13, 13, 13, 0.15));
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 2rem);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    background: var(--glass-bg, rgba(255, 255, 255, 0.4));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-wrapper.flipped .timeline-card { border-color: rgba(255,255,255,0.15); background: rgba(0, 0, 0, 0.4); }
+
+@media (hover: hover) {
+    .timeline-card:hover {
+        border-color: #c5a358;
+        transform: translateY(-5px);
+        background: var(--glass-bg, rgba(255, 255, 255, 0.6));
+    }
+    .content-wrapper.flipped .timeline-card:hover { 
+        background: rgba(0, 0, 0, 0.6); 
+        border-color: #c5a358;
+    }
+    .timeline-card:hover svg {
+        filter: drop-shadow(0 0 16px rgba(197, 163, 88, 0.8));
+    }
+}
+
+.timeline-card svg {
+    filter: drop-shadow(0 0 8px rgba(197, 163, 88, 0.4));
+    transition: filter 0.4s ease, stroke 0.5s ease;
+}
+
+.timeline-year {
+    font-family: 'Syne', sans-serif;
+    color: #c5a358;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    display: block;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+.timeline-event {
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+.timeline-desc {
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* Threat Analysis Section */
+.threat-data-container {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 2rem);
+    margin-top: clamp(1.5rem, 4vw, 2rem);
+    width: 100%;
+}
+.threat-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+.threat-bar-bg {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(13, 13, 13, 0.1);
+    border-radius: 3px;
+}
+.content-wrapper.flipped .threat-bar-bg { background-color: rgba(255, 255, 255, 0.1); }
+.threat-bar-fill {
+    height: 100%;
+    width: 0%; 
+    background-color: #b20710;
+    box-shadow: 0 0 10px rgba(178, 7, 16, 0.4);
+    border-radius: 3px;
+}
+
+/* About Section Custom Layout */
+.about-showcase {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    min-height: 80vh;
+    padding: clamp(2rem, 5vw, 4rem);
+}
+
+.about-image {
+    position: absolute;
+    left: 5%;
+    width: 55%;
+    height: 100%;
+    max-height: 700px;
+    object-fit: cover;
+    border-radius: 24px;
+    filter: grayscale(0%) contrast(1.1);
+    -webkit-mask-image: linear-gradient(to right, black 60%, transparent 100%);
+    mask-image: linear-gradient(to right, black 60%, transparent 100%);
+    transition: filter 0.8s ease, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (hover: hover) {
+    .about-showcase:hover .about-image {
+        filter: grayscale(0%) contrast(1.2);
+        transform: scale(1.03);
+    }
+}
+
+.about-content-card {
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+    width: 50%;
+    background: var(--glass-bg, rgba(255, 255, 255, 0.4));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border, rgba(13, 13, 13, 0.15));
+    padding: clamp(3rem, 6vw, 5rem);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    color: var(--text-color);
+    transition: all 0.5s ease;
+}
+
+.content-wrapper.flipped .about-content-card {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #f2f0e9;
+}
+
+.roster-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Hawkins Warning Overlay */
+.hawkins-warning {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(13, 13, 13, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hawkins-warning.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.warning-content {
+    text-align: center;
+    color: #c5a358;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 4vw, 6rem);
+    background: linear-gradient(135deg, rgba(13, 13, 13, 0.95) 0%, rgba(20, 20, 20, 0.95) 100%);
+    border: 1px solid rgba(197, 163, 88, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(197, 163, 88, 0.15) inset;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 90vw;
+    width: 100%;
+}
+.hawkins-warning.active .warning-content {
+    transform: translateY(0) scale(1);
+}
+.warning-content .headline {
+    font-size: clamp(1.5rem, 6vw, 3rem);
+    margin-bottom: 1.5rem;
+    color: #c5a358;
+    text-shadow: 0 0 30px rgba(197, 163, 88, 0.4);
+    -webkit-box-reflect: unset;
+    letter-spacing: clamp(4px, 1vw, 8px);
+}
+.warning-content .chapter-text {
+    color: #f2f0e9;
+    margin: 0 auto 3rem;
+    max-width: 100%;
+    font-size: clamp(0.75rem, 3vw, 1rem);
+    letter-spacing: 2px;
+    opacity: 0.85;
+}
+.warning-content .flight-btn {
+    border: 1px solid #c5a358;
+    background-color: #c5a358;
+    color: #0d0d0d;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 1rem 3rem;
+}
+
+@media (hover: hover) {
+    .warning-content .flight-btn:hover {
+        background: transparent;
+        border-color: #c5a358;
+        color: #c5a358;
+        box-shadow: 0 0 20px rgba(197, 163, 88, 0.2);
+    }
+}
+
+/* =========================================
+   EASTER EGG ANIMATION STYLES (Mobile Perfect)
+   ========================================= */
+
+/* The glowing D20 Button */
+.dice-trigger {
+    margin-top: 3rem;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: pulseGlow 2.5s infinite;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes pulseGlow {
+    0% { filter: drop-shadow(0 0 5px rgba(178, 7, 16, 0.4)); }
+    50% { filter: drop-shadow(0 0 20px rgba(178, 7, 16, 0.9)); }
+    100% { filter: drop-shadow(0 0 5px rgba(178, 7, 16, 0.4)); }
+}
+
+@media (hover: hover) {
+    .dice-trigger:hover {
+        transform: scale(1.15) rotate(15deg);
+    }
+}
+
+/* CSS Screen Shake Animation */
+@keyframes screenShake {
+    0% { transform: translate(10px, 10px) rotate(0deg); }
+    20% { transform: translate(-10px, -15px) rotate(-1deg); }
+    40% { transform: translate(-20px, 10px) rotate(1deg); }
+    60% { transform: translate(20px, -10px) rotate(0deg); }
+    80% { transform: translate(10px, 15px) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.shake-active {
+    animation: screenShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Red Crack Overlay */
+.crack-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.crack-overlay svg {
+    width: 110%;
+    height: 100%;
+    filter: drop-shadow(0 0 10px #b20710) drop-shadow(0 0 20px #b20710);
+}
+
+.crack-overlay polyline {
+    fill: none;
+    stroke: #ff1a1a;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+
+/* Solid Red Flash */
+.red-flash {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #b20710;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10001;
+}
+
+/* Upside Down Atmosphere - Lightened for mobile readability */
+.vignette {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    box-shadow: inset 0 0 100px rgba(20, 0, 0, 0.6);
+    background: rgba(15, 20, 30, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9995;
+    mix-blend-mode: multiply;
+}
+
+.ash-canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 9996;
+}
+
+/* Escape Button */
+.close-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #c5a358;
+    color: #0d0d0d;
+    border: 2px solid rgba(13, 13, 13, 0.2);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10002;
+    opacity: 0;
+    box-shadow: 0 0 20px rgba(197, 163, 88, 0.6);
+    transition: transform 0.2s ease, border-color 0.5s ease, color 0.5s ease, background-color 0.5s ease;
+}
+
+@media (hover: hover) {
+    .close-btn:hover {
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+.close-btn svg {
+    width: 30px; height: 30px;
+    stroke: #0d0d0d;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Responsive Overrides specific to Mobile/Androids */
+@media (max-width: 768px) {
+    .chapter-grid {
+        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem; 
+    }
+    .chapter-image-wrapper { order: -1; }
+    .chapter-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .chapter-meta { justify-content: center; }
+    .chapter-text { text-align: center; }
+    .social-bar { display: none; }
+    .timeline-grid { grid-template-columns: 1fr; }
+    
+    .about-showcase {
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        min-height: auto;
+    }
+    .about-image {
+        position: relative;
+        width: 100%;
+        height: 40vh;
+        min-height: 300px;
+        left: 0;
+        -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        border-radius: 20px 20px 0 0;
+    }
+    .about-content-card {
+        width: 100%;
+        margin: -10vh auto 0;
+        padding: clamp(1.5rem, 5vw, 2.5rem);
+        text-align: center;
+    }
+    .about-content-card .chapter-meta { justify-content: center; }
+}
+
+/* =========================================
+   TIMELINE THEME VARIABLES & OVERRIDES
+   ========================================= */
+:root {
+    --bg-color: #f2f0e9;
+    --text-color: #0d0d0d;
+    --accent-color: #c5a358;
+    --font-main: 'Syne', sans-serif;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(13, 13, 13, 0.15);
+    --card-text-color: #0d0d0d;
+    --glass-bg-hover: rgba(255, 255, 255, 0.6);
+}
+
+body.theme-1984 {
+    --bg-color: linear-gradient(135deg, #ffffff 0%, #dbe2ea 100%);
+    --text-color: #0d0d0d;
+    --accent-color: #00f0ff;
+    --glass-bg: rgba(0, 0, 0, 0.75) url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+    --glass-border: rgba(0, 0, 0, 0.2);
+    --card-text-color: #f2f0e9;
+    --glass-bg-hover: rgba(0, 0, 0, 0.65) url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* Smooth Theme Transitions */
+body {
+    transition: background 0.5s ease, color 0.5s ease;
+}
+.headline, .chapter-title, .story-text, .accent-mono, .chapter-num, 
+.timeline-year, .chapter-text, .timeline-event, .timeline-desc, .cycle-text {
+    transition: color 0.5s ease, opacity 0.5s ease;
+}
+.chapter-line, .scroll-indicator .arrow {
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+body[class*="theme-"] * {
+    font-family: var(--font-main) !important;
+}
+
+body[class*="theme-"] {
+    background: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+body[class*="theme-"] .content-wrapper:not(.flipped) .horizontal-scroll-section,
+body[class*="theme-"] .staggered-layer.main-layer {
+    background: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+body[class*="theme-"] .content-wrapper:not(.flipped) .stack-card,
+body[class*="theme-"] .timeline-card,
+body[class*="theme-"] .content-wrapper:not(.flipped) .about-content-card {
+    background: var(--glass-bg) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--card-text-color) !important;
+}
+
+body[class*="theme-"] .accent-mono,
+body[class*="theme-"] .chapter-num,
+body[class*="theme-"] .timeline-year,
+body[class*="theme-"] .nav-link.active,
+body[class*="theme-"] .warning-content .headline,
+body[class*="theme-"] .cycle-text {
+    color: var(--accent-color) !important;
+    opacity: 1 !important;
+}
+
+body.theme-1984 .stack-card .caption {
+    color: var(--accent-color) !important;
+}
+
+body[class*="theme-"] .headline,
+body[class*="theme-"] .content-wrapper:not(.flipped) .chapter-title,
+body[class*="theme-"] .content-wrapper:not(.flipped) .story-text,
+body[class*="theme-"] .nav-link,
+body[class*="theme-"] .social-link,
+body[class*="theme-"] .social-bar a {
+    color: var(--text-color) !important;
+}
+
+body[class*="theme-"] .nav-link:hover,
+body[class*="theme-"] .social-link:hover,
+body[class*="theme-"] .social-bar a:hover {
+    color: var(--accent-color) !important;
+}
+
+body[class*="theme-"] .content-wrapper:not(.flipped) .chapter-line,
+body[class*="theme-"] .content-wrapper:not(.flipped) .hamburger {
+    background-color: var(--text-color) !important;
+}
+
+body[class*="theme-"] .scroll-indicator .arrow {
+    border-color: var(--text-color) !important;
+}
+
+body[class*="theme-"] .content-wrapper:not(.flipped) .flight-btn {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+    color: var(--bg-color) !important;
+}
+
+body[class*="theme-"] .content-wrapper:not(.flipped) .flight-btn:hover {
+    background-color: transparent !important;
+    color: var(--accent-color) !important;
+}
+
+body[class*="theme-"] .close-btn {
+    border-color: var(--accent-color) !important;
+    color: var(--accent-color) !important;
+}
+
+body[class*="theme-"] .timeline-card svg {
+    stroke: var(--accent-color) !important;
+}
+
+.theme-btn {
+    margin-top: auto;
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--accent-color, #c5a358);
+    color: var(--accent-color, #c5a358);
+    font-family: var(--font-main, 'Syne', sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.theme-btn.active, .theme-btn:hover {
+    background: var(--accent-color, #c5a358);
+    color: var(--bg-color, #0d0d0d);
+}
+
+@media (hover: hover) {
+    body[class*="theme-"] .timeline-card:hover {
+        border-color: var(--accent-color) !important;
+        background: var(--glass-bg-hover) !important;
+    }
+}
+
+/* Music Button */
+.music-btn {
+    position: fixed;
+    bottom: clamp(1.5rem, 4vw, 3rem);
+    right: clamp(1.5rem, 4vw, 3rem);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--glass-bg, rgba(13, 13, 13, 0.5));
+    border: 1px solid var(--accent-color, #c5a358);
+    color: var(--accent-color, #c5a358);
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.music-btn:hover {
+    background: var(--accent-color, #c5a358);
+    color: var(--bg-color, #0d0d0d);
+}
+.music-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.music-btn.playing .icon-play { display: none; }
+.music-btn:not(.playing) .icon-pause { display: none; }
+    </style>
+</head>
+<body>
+    <div class="grain-overlay"></div>
+    <canvas id="magic-canvas"></canvas>
+    <canvas id="sparkle-canvas"></canvas>
+
+    <audio id="bg-music" loop src="assets/Kids.mp3"></audio>
+    <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+
+    <div class="content-wrapper">
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <canvas id="fuzzy-logo" aria-label="EDITORIAL" role="img"></canvas>
+                </div>
+                <div class="nav-toggle">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="editorial-grid scroll-zoom-section">
+            <div class="social-bar">
+                <a href="https://www.instagram.com/nikilmangroliya_/" target="_blank">INSTAGRAM</a>
+                <a href="https://twitter.com/Stranger_Things" target="_blank">TWITTER</a>
+                <a href="https://www.youtube.com/@StrangerThings" target="_blank">YOUTUBE</a>
+            </div>
+            <div class="content-col">
+                <span class="accent-mono">IT'S STORY TIME</span>
+                <h1 class="headline">HAWKINS<br>DIARY</h1>
+                <span class="accent-mono">"Dare to chart the uncharted." — Hawklin's Expedition, by Nikil Mangroliya.</span>
+                
+                <div id="trigger-upside-down" class="dice-trigger" aria-label="Enter the Upside Down">
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
+                        <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="#1a1a1a" stroke="#b20710" stroke-width="3"/>
+                        <polygon points="50,5 50,45 10,25" fill="#2a2a2a" stroke="#b20710" stroke-width="2"/>
+                        <polygon points="50,5 90,25 50,45" fill="#222" stroke="#b20710" stroke-width="2"/>
+                        <polygon points="10,25 50,45 10,75" fill="#151515" stroke="#b20710" stroke-width="2"/>
+                        <polygon points="90,25 90,75 50,45" fill="#111" stroke="#b20710" stroke-width="2"/>
+                        <polygon points="10,75 50,95 50,45" fill="#0a0a0a" stroke="#b20710" stroke-width="2"/>
+                        <polygon points="90,75 50,95 50,45" fill="#050505" stroke="#b20710" stroke-width="2"/>
+                        <text x="50" y="56" fill="#b20710" font-size="24" font-family="'Syne', sans-serif" font-weight="800" text-anchor="middle">20</text>
+                    </svg>
+                </div>
+                
+            </div>
+            <div class="scroll-indicator">
+                <span class="text">SCROLL</span>
+                <div class="arrow"></div>
+            </div>
+        </main>
+
+        <section id="editorial" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">CHAPTER 01</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title">THE VANISHING</h2>
+                    <p class="chapter-text">
+                        A quiet town disrupted by the unknown. The air grows cold, the lights flicker, and the space between reality and the void begins to tear. Uncover the roots of the mystery that shaped Hawkins.
+                    </p>
+                    <a href="season1.html" class="flight-btn">Explore Case</a>
+                </div>
+                <div class="chapter-image-wrapper">
+                    <img src="assets/miss.jpg" alt="The dark woods of Hawkins">
+                </div>
+            </div>
+        </section>
+
+        <!-- FIXED: Removed scroll-zoom-section class from horizontal sections -->
+        <section id="collection" class="horizontal-scroll-section">
+            <div class="story-flex-row">
+                <span class="story-text">ON NOVEMBER 6, 1983, IN HAWKINS</span>
+            </div>
+        </section>
+
+        <section id="archive" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-image-wrapper">
+                    <img src="assets/part2.jpg" alt="The Weirdo on Maple Street">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">CHAPTER 02</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title">THE WEIRDO<br>ON MAPLE STREET</h2>
+                    <p class="chapter-text">
+                        Lucas, Mike and Dustin try to talk to the girl they found in the woods. Hopper questions an anxious Joyce about an unsettling phone call.
+                    </p>
+                    <a href="season2.html" class="flight-btn">EXPLORE CASE</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter3" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">CHAPTER 03</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title">STARCOURT<br>MALL</h2>
+                    <p class="chapter-text">
+                        Summer in Hawkins brings new jobs, new romance, and a brand new mall. But things are never as simple as they seem as a new threat emerges from beneath.
+                    </p>
+                    <a href="season3.html" class="flight-btn">EXPLORE CASE</a>
+                </div>
+                <div class="chapter-image-wrapper">
+                    <img src="assets/part3.jpg" alt="Starcourt Mall">
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter4" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-image-wrapper">
+                    <img src="assets/part4.jpg" alt="The Hellfire Club">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">CHAPTER 04</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title">THE HELLFIRE<br>CLUB</h2>
+                    <p class="chapter-text">
+                        A new horror rises from the depths of the Upside Down, targeting the traumatized youth of Hawkins. The gang is separated across the globe as they face their darkest threat yet.
+                    </p>
+                    <a href="season4.html" class="flight-btn">EXPLORE CASE</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter5" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">CHAPTER 05</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title">THE FINAL<br>STAND</h2>
+                    <p class="chapter-text">
+                        The barrier between Hawkins and the Upside Down has shattered. The final battle for the fate of the world begins.
+                    </p>
+                    <a href="season5.html" class="flight-btn">EXPLORE CASE</a>
+                </div>
+                <div class="chapter-image-wrapper">
+                    <img src="assets/part5.jpg" alt="The Final Stand">
+                </div>
+            </div>
+        </section>
+
+        <!-- FIXED: Removed scroll-zoom-section class from horizontal sections -->
+        <section class="horizontal-scroll-section">
+            <div class="story-flex-row">
+                <span class="story-text">WARNING: THE END OF HAWKINS IS NEAR. THE GATES ARE OPENING.</span>
+            </div>
+        </section>
+
+        <section id="villains" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-image-wrapper">
+                    <img src="assets/d.jpg" alt="The Villains of Hawkins">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">ULTIMATE</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title">THE<br>VILLAINS</h2>
+                    <p class="chapter-text">
+                        Beyond the gates lies a dark reflection of our world, ruled by shadows and ancient, hungry forces. Discover the terrifying entities that have plagued Hawkins since the beginning.
+                    </p>
+                    <a href="villains.html" class="flight-btn">REVEAL THE VILLAINS</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="polaroids" class="chapter-section stack-section scroll-zoom-section">
+            <div class="roster-container">
+                <div class="chapter-meta" style="justify-content: center;">
+                    <span class="chapter-num">CHARACTERS</span>
+                    <div class="chapter-line"></div>
+                </div>
+                <h2 class="chapter-title" style="text-align: center;">CLASSIFIED<br>POLAROIDS</h2>
+                <div class="stack-container" id="interactive-stack">
+                    <div class="stack-card">
+                        <img src="assets/1.jpg" alt="Polaroid">
+                        <div class="caption">ELEVEN (EL)</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/2.jpg" alt="Polaroid">
+                        <div class="caption">MIKE WHEELER</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/3.jpg" alt="Polaroid">
+                        <div class="caption">DUSTIN HENDERSON</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/4.jpg" alt="Polaroid">
+                        <div class="caption">LUCAS SINCLAIR</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/5.jpg" alt="Polaroid">
+                        <div class="caption">JIM HOPPER</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/6.jpg" alt="Polaroid">
+                        <div class="caption">WILL BYERS</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/7.jpg" alt="Polaroid">
+                        <div class="caption">MAX MAYFIELD</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/8.jpg" alt="Polaroid">
+                        <div class="caption">NANCY WHEELER</div>
+                    </div>
+                    <div class="stack-card">
+                        <img src="assets/9.jpg" alt="Polaroid">
+                        <div class="caption">STEVE HARRINGTON</div>
+                    </div>
+                </div>
+                <p class="chapter-text cycle-text">CLICK CARD TO CYCLE ARCHIVE</p>
+            </div>
+        </section>
+
+        <section id="timeline" class="chapter-section scroll-zoom-section" style="flex-direction: column; align-items: center; justify-content: center;">
+            <div class="roster-container">
+                <div class="chapter-meta" style="justify-content: center;">
+                    <span class="chapter-num">HISTORY</span>
+                    <div class="chapter-line"></div>
+                </div>
+                <h2 class="chapter-title" style="text-align: center;">THE HAWKINS<br>TIMELINE</h2>
+                <div class="timeline-grid">
+                    <div class="timeline-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c5a358" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span class="timeline-year">1983</span>
+                        <h3 class="timeline-event">The Vanishing</h3>
+                        <p class="timeline-desc">Will Byers disappears into the Upside Down. A girl with telekinetic powers escapes Hawkins Lab.</p>
+                        <button class="theme-btn active" data-theme="1983">ACTIVATE THEME</button>
+                    </div>
+                    <div class="timeline-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c5a358" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        <span class="timeline-year">1984</span>
+                        <h3 class="timeline-event">The Mind Flayer</h3>
+                        <p class="timeline-desc">The Upside Down attempts to consume Hawkins through a massive shadow monster and underground tunnels.</p>
+                        <button class="theme-btn" data-theme="1984">ACTIVATE THEME</button>
+                    </div>
+                    <div class="timeline-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c5a358" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
+                            <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                        <span class="timeline-year">1985</span>
+                        <h3 class="timeline-event">Starcourt</h3>
+                        <p class="timeline-desc">A secret Soviet base beneath the new mall opens the gate once again, unleashing the Flayed.</p>
+                        <button class="theme-btn" style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">EXPIRED</button>
+                    </div>
+                    <div class="timeline-card">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c5a358" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <span class="timeline-year" style="font-size: clamp(1.2rem, 2.5vw, 1.8rem);">COMING SOON</span>
+                        <h3 class="timeline-event">CLASSIFIED</h3>
+                        <p class="timeline-desc">Additional Hawkins Lab files are currently being processed. Check back later.</p>
+                        <button class="theme-btn" style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">LOCKED</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dossier" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-image-wrapper">
+                    <img src="assets/el.jpg" alt="Strategic Asset: Eleven">
+                </div>
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">CLASSIFIED DOSSIER</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title" style="font-size: clamp(2rem, 5vw, 3.5rem);">STRATEGIC ASSET:<br>ELEVEN</h2>
+                    
+                    <h3 class="accent-mono" style="margin-bottom: 0.5rem; color: #b20710;">Capabilities & Defense</h3>
+                    <p class="chapter-text" style="margin-bottom: 2rem;">
+                        Subject Jane Ives (Eleven) remains the singular proven countermeasure against dimensional entities. Her telekinetic range is sufficient to collapse inter-dimensional gateways.
+                    </p>
+
+                    <h3 class="accent-mono" style="margin-bottom: 0.5rem; color: #b20710;">Primary Tactic</h3>
+                    <p class="chapter-text" style="margin-bottom: 2.5rem;">
+                        Psychic crushing and portal sealing.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="border-left: 2px solid #c5a358; padding-left: 1rem;">
+                            <h3 class="accent-mono" style="margin-bottom: 0;">Hawkins Civilian Intervention</h3>
+                        </div>
+                        <div style="border-left: 2px solid #c5a358; padding-left: 1rem;">
+                            <h3 class="accent-mono" style="margin-bottom: 0;">Upside Down Entity Composition</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="threat" class="chapter-section scroll-zoom-section">
+            <div class="chapter-grid">
+                <div class="chapter-content">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">THREAT ANALYSIS</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title" style="font-size: clamp(2rem, 5vw, 3.5rem);">GATE<br>STABILITY</h2>
+                    <p class="chapter-text">
+                        Monitoring inter-dimensional ruptures across key Hawkins sectors. Fluctuation in the electromagnetic field indicates imminent breach.
+                    </p>
+
+                    <div class="threat-data-container">
+                        <div class="threat-bar-wrapper">
+                            <div class="threat-label">
+                                <span class="accent-mono" style="margin-bottom: 0;">Hawkins Lab</span>
+                                <span class="accent-mono" style="margin-bottom: 0; color: #b20710;">CRITICAL (94%)</span>
+                            </div>
+                            <div class="threat-bar-bg"><div class="threat-bar-fill" data-progress="94%"></div></div>
+                        </div>
+                        <div class="threat-bar-wrapper">
+                            <div class="threat-label">
+                                <span class="accent-mono" style="margin-bottom: 0;">Starcourt Mall</span>
+                                <span class="accent-mono" style="margin-bottom: 0; color: #b20710;">UNSTABLE (78%)</span>
+                            </div>
+                            <div class="threat-bar-bg"><div class="threat-bar-fill" data-progress="78%"></div></div>
+                        </div>
+                        <div class="threat-bar-wrapper">
+                            <div class="threat-label">
+                                <span class="accent-mono" style="margin-bottom: 0;">Creel House</span>
+                                <span class="accent-mono" style="margin-bottom: 0; color: #b20710;">RUPTURED (100%)</span>
+                            </div>
+                            <div class="threat-bar-bg"><div class="threat-bar-fill" data-progress="100%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chapter-image-wrapper">
+                    <img src="assets/gate.jpg" alt="Threat Level Analysis">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="chapter-section scroll-zoom-section">
+            <div class="about-showcase">
+                <img src="assets/me.jpg.jpeg" alt="About the Creator" class="about-image">
+                <div class="about-content-card">
+                    <div class="chapter-meta">
+                        <span class="chapter-num">INFO</span>
+                        <div class="chapter-line"></div>
+                    </div>
+                    <h2 class="chapter-title" style="font-size: clamp(1.5rem, 5vw, 3rem);">THE<br>CREATOR</h2>
+                    <p class="chapter-text" style="font-size: clamp(0.75rem, 2vw, 0.95rem); line-height: 1.6; margin-bottom: 2rem;">
+                        This immersive experience was crafted to capture the raw, enigmatic essence of Hawkins. A collision of brutalist design and interactive storytelling, engineered and developed by Nikil Mangroliya.
+                    </p>
+                    <a href="https://www.instagram.com/nikilmangroliya_/" target="_blank" class="flight-btn">CONNECT WITH ME</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="staggered-menu">
+            <div class="staggered-layer layer-1"></div>
+            <div class="staggered-layer layer-2"></div>
+            <div class="staggered-layer main-layer">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#editorial" class="nav-link active"><span class="num">01</span>SEASON 1</a></li>
+                    <li class="nav-item"><a href="#archive" class="nav-link"><span class="num">02</span>SEASON 2</a></li>
+                    <li class="nav-item"><a href="#chapter3" class="nav-link"><span class="num">03</span>SEASON 3</a></li>
+                    <li class="nav-item"><a href="#chapter4" class="nav-link"><span class="num">04</span>SEASON 4</a></li>
+                    <li class="nav-item"><a href="#chapter5" class="nav-link"><span class="num">05</span>SEASON 5</a></li>
+                    <li class="nav-item"><a href="#villains" class="nav-link"><span class="num">06</span>VILLAINS</a></li>
+                    <li class="nav-item"><a href="#polaroids" class="nav-link"><span class="num">07</span>CHARACTERS</a></li>
+                    <li class="nav-item"><a href="#timeline" class="nav-link"><span class="num">08</span>TIMELINE</a></li>
+                    <li class="nav-item"><a href="#dossier" class="nav-link"><span class="num">09</span>DOSSIER</a></li>
+                    <li class="nav-item"><a href="#threat" class="nav-link"><span class="num">10</span>THREAT</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link"><span class="num">11</span>ABOUT</a></li>
+                </ul>
+                <div class="nav-socials">
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/nikilmangroliya_/" target="_blank" class="social-link">IG</a>
+                        <a href="https://www.instagram.com/nikilmangroliya_/" target="_blank" class="social-link">X</a>
+                        <a href="https://www.instagram.com/nikilmangroliya_/" target="_blank" class="social-link">YT</a>
+                    </div>
+                    <a href="#flight" class="flight-btn">Flight to Hawkins</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hawkins-warning" id="hawkins-warning">
+            <div class="warning-content">
+                <h2 class="headline">WARNING</h2>
+                <p class="chapter-text">THE END OF HAWKINS IS NEAR. THE GATES ARE OPENING.</p>
+                <button class="flight-btn" id="close-warning">I UNDERSTAND</button>
+            </div>
+        </div>
+
+    </div> 
+
+    <div class="crack-overlay">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polyline points="-10,40 10,60 25,35 40,65 55,45 70,60 85,35 110,50" />
+        </svg>
+    </div>
+
+    <div class="vignette"></div>
+    <canvas class="ash-canvas"></canvas>
+    
+    <div class="red-flash"></div>
+
+    <button class="close-btn">
+        <svg viewBox="0 0 24 24">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+    </button>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    let lenis;
+
+    // 0. Initialize Lenis Smooth Scrolling
+    if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({
+            lerp: 0.08, // Adjust this value to change the scroll smoothness (lower is smoother/slower)
+            smoothWheel: true
+        });
+        
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+            gsap.ticker.lagSmoothing(0);
+        } else {
+            requestAnimationFrame(function raf(time) { lenis.raf(time); requestAnimationFrame(raf); });
+        }
+    }
+
+    // 1. Navigation & Menu Functionality
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navToggle = document.querySelector('.nav-toggle');
+    const staggeredMenu = document.querySelector('.staggered-menu');
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            staggeredMenu.classList.remove('active');
+            navToggle.classList.remove('active');
+
+            const targetId = link.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    navToggle.addEventListener('click', () => {
+        staggeredMenu.classList.toggle('active');
+        navToggle.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (staggeredMenu.classList.contains('active') && 
+            !e.target.closest('.main-layer') && 
+            !e.target.closest('.nav-toggle')) {
+            staggeredMenu.classList.remove('active');
+            navToggle.classList.remove('active');
+        }
+    });
+
+    // 2. FuzzyText Logo Implementation
+    const initFuzzyLogo = () => {
+        const canvas = document.getElementById('fuzzy-logo');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const text = "STRANGER THINGS";
+        const fontSize = 20; 
+        const fontFamily = "'Syne', sans-serif";
+        const fontWeight = "800";
+        const color = "#0d0d0d";
+        const letterSpacing = 2;
+        const fuzzRange = 15;
+        const baseIntensity = 0.15;
+        const hoverIntensity = 0.8;
+        
+        document.fonts.ready.then(() => {
+            const offscreen = document.createElement('canvas');
+            const offCtx = offscreen.getContext('2d');
+            offCtx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+            offCtx.textBaseline = 'alphabetic';
+            
+            let totalWidth = 0;
+            for (const char of text) { totalWidth += offCtx.measureText(char).width + letterSpacing; }
+            totalWidth -= letterSpacing;
+            
+            const metrics = offCtx.measureText(text);
+            const actualAscent = metrics.actualBoundingBoxAscent || fontSize;
+            const actualDescent = metrics.actualBoundingBoxDescent || (fontSize * 0.2);
+            const tightHeight = Math.ceil(actualAscent + actualDescent);
+            
+            const extraBuffer = 10;
+            offscreen.width = Math.ceil(totalWidth + extraBuffer);
+            offscreen.height = tightHeight;
+            
+            function drawOffscreenText() {
+                const dynamicColor = getComputedStyle(document.body).getPropertyValue('--accent-color').trim() || color;
+                const dynamicFont = getComputedStyle(document.body).fontFamily || fontFamily;
+                offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
+                offCtx.font = `${fontWeight} ${fontSize}px ${dynamicFont}`;
+                offCtx.textBaseline = 'alphabetic';
+                offCtx.fillStyle = dynamicColor;
+                let xPos = extraBuffer / 2;
+                for (const char of text) {
+                    offCtx.fillText(char, xPos, actualAscent);
+                    xPos += offCtx.measureText(char).width + letterSpacing;
+                }
+            }
+            drawOffscreenText();
+            document.addEventListener('themeChanged', () => { setTimeout(drawOffscreenText, 50); });
+            
+            canvas.width = offscreen.width + (fuzzRange * 2);
+            canvas.height = offscreen.height + (fuzzRange * 2);
+            
+            let currentIntensity = baseIntensity;
+            let targetIntensity = baseIntensity;
+            
+            canvas.addEventListener('mouseenter', () => targetIntensity = hoverIntensity);
+            canvas.addEventListener('mouseleave', () => targetIntensity = baseIntensity);
+            
+            let isLogoVisible = true;
+            const logoObserver = new IntersectionObserver(entries => {
+                isLogoVisible = entries[0].isIntersecting;
+            });
+            logoObserver.observe(canvas);
+
+            let lastTime = 0;
+            const frameDuration = 1000 / 60;
+            
+            function render(timestamp) {
+                requestAnimationFrame(render);
+                if (!isLogoVisible || timestamp - lastTime < frameDuration) return;
+                lastTime = timestamp;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                currentIntensity += (targetIntensity - currentIntensity) * 0.1; 
+                for (let y = 0; y < tightHeight; y++) {
+                    const dx = Math.floor(currentIntensity * (Math.random() - 0.5) * fuzzRange);
+                    const dy = Math.floor(currentIntensity * (Math.random() - 0.5) * (fuzzRange * 0.5));
+                    ctx.drawImage(offscreen, 0, y, offscreen.width, 1, dx + fuzzRange, y + dy + fuzzRange, offscreen.width, 1);
+                }
+            }
+            requestAnimationFrame(render);
+        });
+    };
+    initFuzzyLogo();
+
+    // 3. Headline Character Animation
+    const headline = document.querySelector('.headline');
+    if (headline) {
+        let charIndex = 0;
+        headline.innerHTML = headline.innerHTML.split(/(<br\s*\/?>)/i).map(part => {
+            if (part.toLowerCase().startsWith('<br')) return part;
+            return part.split('').map(char => {
+                if (char.trim() === '') return char;
+                return `<span class="char" style="animation-delay: ${charIndex++ * 0.02}s">${char}</span>`;
+            }).join('');
+        }).join('');
+    }
+
+    // 4. Parallax Background & Scroll Tracking
+    const parallaxElements = document.querySelectorAll('.grain-overlay');
+    const visibleElements = new WeakSet();
+    const parallaxObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) visibleElements.add(entry.target);
+            else visibleElements.delete(entry.target);
+        });
+    });
+    parallaxElements.forEach(el => parallaxObserver.observe(el));
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                parallaxElements.forEach(el => {
+                    if (visibleElements.has(el)) el.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+                });
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    // 5. Magic Bubbles (Right Side Up)
+    const initMagicParticles = () => {
+        const canvas = document.getElementById('magic-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        
+        const resize = () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        };
+        window.addEventListener('resize', resize);
+        resize();
+        
+        class Sparkle {
+            constructor() { this.reset(); this.y = Math.random() * height; }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + 20;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.8 + 0.2);
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random();
+                this.fadeSpeed = Math.random() * 0.02 + 0.01;
+                this.fadingOut = Math.random() > 0.5;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.fadingOut) {
+                    this.opacity -= this.fadeSpeed;
+                    if (this.opacity <= 0.1) this.fadingOut = false;
+                } else {
+                    this.opacity += this.fadeSpeed;
+                    if (this.opacity >= 0.8) this.fadingOut = true;
+                }
+                if (this.y < -20) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(242, 240, 233, ${this.opacity})`;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = `rgba(197, 163, 88, ${this.opacity})`;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+        const particleCount = window.innerWidth <= 768 ? 60 : 183;
+        for (let i = 0; i < particleCount; i++) particles.push(new Sparkle());
+        
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    };
+    initMagicParticles();
+
+    // 5.5 Background White Sparkles
+    const initBgSparkles = () => {
+        const canvas = document.getElementById('sparkle-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        
+        const resize = () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        };
+        window.addEventListener('resize', resize);
+        resize();
+
+        class BgSparkle {
+            constructor() {
+                this.reset(true);
+            }
+            reset(randomLife = false) {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+            this.size = Math.random() * 0.8 + 0.2;
+                this.speedY = -(Math.random() * 0.5 + 0.1);
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.life = randomLife ? Math.random() * Math.PI : 0;
+                this.decay = Math.random() * 0.015 + 0.005;
+                this.angle = Math.random() * Math.PI;
+                this.rotSpeed = (Math.random() - 0.5) * 0.1;
+                
+                this.color = '#ffffff';
+                const wrapper = document.querySelector('.content-wrapper');
+                if (wrapper && wrapper.classList.contains('flipped')) {
+                    this.color = Math.random() > 0.5 ? '#b20710' : '#ff1a1a';
+                }
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life += this.decay;
+                this.angle += this.rotSpeed;
+                
+                if (this.life >= Math.PI || this.y < -20) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.save();
+                const currentAlpha = Math.sin(this.life);
+                ctx.globalAlpha = Math.max(0, currentAlpha);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.beginPath();
+            ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const sparkles = [];
+        const count = window.innerWidth <= 768 ? 30 : 80;
+        for (let i = 0; i < count; i++) {
+            sparkles.push(new BgSparkle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            sparkles.forEach(s => {
+                s.update();
+                s.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    };
+    initBgSparkles();
+
+    // 6. Section Image Zoom Effect with Buttery Infinite Breathing
+    const imageWrappers = document.querySelectorAll('.chapter-image-wrapper');
+    imageWrappers.forEach(wrapper => {
+        const randomAngle = (Math.random() * 3 - 1.5).toFixed(2);
+        wrapper.style.transform = `rotate(${randomAngle}deg)`;
+        
+        const img = wrapper.querySelector('img');
+        if (img && typeof gsap !== 'undefined') {
+            gsap.fromTo(img, 
+                { scale: 1.25 }, 
+                { 
+                    scale: 1, 
+                    duration: 2.5, 
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: wrapper,
+                        start: "top 85%",
+                        once: true,
+                        onComplete: () => {
+                            gsap.to(img, {
+                                scale: 1.08,
+                                duration: 12,
+                                ease: "sine.inOut",
+                                yoyo: true,
+                                repeat: -1
+                            });
+                        }
+                    }
+                }
+            );
+        }
+    });
+
+    // 7. Interactive Stack & GSAP Setup
+    const stackContainer = document.getElementById('interactive-stack');
+    if (stackContainer) {
+        let stackCards = Array.from(stackContainer.querySelectorAll('.stack-card'));
+        const updateStack = () => {
+            stackCards.forEach((card, i) => {
+                card.style.zIndex = stackCards.length - i;
+                card.style.transform = `translateY(${i * 12}px) scale(${1 - i * 0.05}) rotate(${i % 2 === 0 ? i * 2 : -i * 2}deg)`;
+                card.style.opacity = i < 3 ? 1 : 0;
+            });
+        };
+        stackContainer.addEventListener('click', () => {
+            if(stackCards.length === 0) return;
+            const topCard = stackCards.shift();
+            topCard.style.transform = 'translateY(-150px) rotate(-15deg) scale(1.05)';
+            topCard.style.opacity = '0';
+            setTimeout(() => { stackCards.push(topCard); updateStack(); }, 300);
+        });
+        updateStack();
+    }
+
+    // ========================================
+    // FIXED GSAP SCROLL SETUP
+    // ========================================
+    if (typeof gsap !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Prevent laggy layout recalculations on mobile when the address bar hides/shows
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        // Horizontal scroll sections (Marquee style without pinning to avoid conflicts)
+        const scrollSections = document.querySelectorAll('.horizontal-scroll-section');
+        scrollSections.forEach(section => {
+            const storyRow = section.querySelector('.story-flex-row');
+            if (storyRow) {
+                gsap.fromTo(storyRow, 
+                    { x: () => window.innerWidth }, 
+                    { 
+                        x: () => -storyRow.scrollWidth,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top bottom",
+                            end: "bottom top",
+                            scrub: 1,
+                            invalidateOnRefresh: true
+                        }
+                    }
+                );
+            }
+        });
+
+        // Buttery Smooth Zoom In/Out for ALL devices (Mobile & Desktop)
+        gsap.utils.toArray('.scroll-zoom-section:not(.horizontal-scroll-section)').forEach(section => {
+            const timeline = gsap.timeline({
+                scrollTrigger: { 
+                    trigger: section, 
+                    start: 'top 95%', 
+                    end: 'bottom 5%', 
+                    scrub: 1.5 // Increased scrub for buttery smoothness
+                }
+            });
+            timeline
+                .fromTo(section, 
+                    { scale: 0.85, opacity: 0.1 }, 
+                    { scale: 1, opacity: 1, ease: 'power1.inOut', duration: 1 }
+                )
+                .to({}, { duration: 1.5 }) // Hold state in middle
+                .to(section, 
+                    { scale: 0.85, opacity: 0.1, ease: 'power1.inOut', duration: 1 }
+                );
+        });
+
+        const threatBars = document.querySelectorAll('.threat-bar-fill');
+        threatBars.forEach(bar => {
+            const targetWidth = bar.getAttribute('data-progress');
+            gsap.to(bar, {
+                scrollTrigger: { 
+                    trigger: bar.parentElement, 
+                    start: "top 90%", 
+                    toggleActions: "play none none reverse" 
+                },
+                width: targetWidth, 
+                duration: 1.5, 
+                ease: "power3.out"
+            });
+        });
+
+        // Refresh ScrollTrigger after everything loads to ensure correct measurements
+        window.addEventListener('load', () => {
+            ScrollTrigger.refresh();
+        });
+    }
+
+    // 8. Warning Modal
+    const warningOverlay = document.getElementById('hawkins-warning');
+    const closeWarningBtn = document.getElementById('close-warning');
+    const flightBtn = document.querySelector('a[href="#flight"]');
+    if (flightBtn) {
+        flightBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            staggeredMenu.classList.remove('active');
+            navToggle.classList.remove('active');
+            warningOverlay.classList.add('active');
+            if (lenis) lenis.stop();
+        });
+    }
+    if (closeWarningBtn) {
+        closeWarningBtn.addEventListener('click', () => {
+            warningOverlay.classList.remove('active');
+            if (lenis) lenis.start();
+        });
+    }
+
+
+    /* =========================================================================
+       UPSIDE DOWN EASTER EGG LOGIC (Mobile Optimized)
+       ========================================================================= */
+
+    const ashCanvas = document.querySelector('.ash-canvas');
+    const ashCtx = ashCanvas.getContext('2d');
+    let ashParticles = [];
+    let isAshActive = false;
+    let ashAnimationId;
+
+    // Track mouse/touch for interaction
+    let ashMouseX = -1000;
+    let ashMouseY = -1000;
+    window.addEventListener('mousemove', (e) => {
+        ashMouseX = e.clientX;
+        ashMouseY = e.clientY;
+    });
+    window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+            ashMouseX = e.touches[0].clientX;
+            ashMouseY = e.touches[0].clientY;
+        }
+    }, { passive: true });
+
+    function resizeAshCanvas() {
+        ashCanvas.width = window.innerWidth;
+        ashCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeAshCanvas);
+    resizeAshCanvas();
+
+    class Ash {
+        constructor() { this.reset(); this.y = Math.random() * ashCanvas.height; }
+        reset() {
+            this.x = Math.random() * ashCanvas.width;
+            this.y = ashCanvas.height + 10;
+            this.size = Math.random() * 3 + 0.5;
+            this.speedX = (Math.random() - 0.5) * 1.5;
+            this.speedY = -(Math.random() * 4 + 2); // Increased vertical fall speed
+            this.opacity = Math.random() * 0.6 + 0.2;
+            this.isHovered = false;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.y < -10) this.reset();
+            
+            // Calculate distance to cursor
+            const dx = this.x - ashMouseX;
+            const dy = this.y - ashMouseY;
+            this.isHovered = Math.sqrt(dx * dx + dy * dy) < 80;
+        }
+        draw() {
+            if (this.isHovered) {
+                ashCtx.fillStyle = `rgba(255, 26, 26, ${Math.min(1, this.opacity + 0.5)})`; // Turn red and increase opacity
+                ashCtx.shadowBlur = 15;
+                ashCtx.shadowColor = '#ff1a1a';
+            } else {
+                ashCtx.fillStyle = `rgba(180, 190, 200, ${this.opacity})`;
+                ashCtx.shadowBlur = 0;
+            }
+            ashCtx.beginPath();
+            ashCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ashCtx.fill();
+            ashCtx.shadowBlur = 0; // Reset blur so it doesn't leak into other particles
+        }
+    }
+
+    function animateAsh() {
+        if (!isAshActive) return;
+        ashCtx.clearRect(0, 0, ashCanvas.width, ashCanvas.height);
+        ashParticles.forEach(p => { p.update(); p.draw(); });
+        ashAnimationId = requestAnimationFrame(animateAsh);
+    }
+
+    // Animation Sequences
+    const enterTimeline = gsap.timeline({ paused: true });
+
+    enterTimeline
+        .call(() => document.body.classList.add('shake-active'))
+        .to(".crack-overlay", { opacity: 1, duration: 0.1 })
+        .to(".red-flash", { opacity: 1, duration: 0.3 }, "+=0.4")
+        .set(".content-wrapper", { rotation: 180 })
+        .call(() => document.querySelector('.content-wrapper').classList.add('flipped'))
+        .set(".crack-overlay", { opacity: 0 })
+        .call(() => document.body.classList.remove('shake-active'))
+        .set(".vignette", { opacity: 1 })
+        .set(".ash-canvas", { opacity: 1 })
+        .call(() => {
+            isAshActive = true;
+            ashParticles = Array.from({ length: 150 }, () => new Ash());
+            animateAsh();
+        })
+        .to(".red-flash", { opacity: 0, duration: 1.5 })
+        .to(".close-btn", { display: "flex", opacity: 1, y: -20, duration: 0.5 }, "-=0.5");
+
+    const exitTimeline = gsap.timeline({ paused: true });
+    exitTimeline
+        .to(".close-btn", { opacity: 0, y: 0, duration: 0.3 })
+        .set(".close-btn", { display: "none" })
+        .to(".red-flash", { opacity: 1, duration: 0.3 })
+        .call(() => {
+            // Prevent browser from remembering scroll position, force top, and refresh
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            window.scrollTo(0, 0);
+            window.location.reload();
+        });
+
+    const triggerBtn = document.getElementById('trigger-upside-down');
+    if (triggerBtn) {
+        triggerBtn.addEventListener('click', () => {
+            if (!document.querySelector('.content-wrapper').classList.contains('flipped')) {
+                enterTimeline.restart();
+            }
+        });
+    }
+
+    const closeBtn = document.querySelector('.close-btn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => exitTimeline.restart());
+    }
+
+    // 9. Timeline Themes
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    
+    const applyTheme = (themeYear) => {
+        // Remove all existing theme classes
+        document.body.classList.remove('theme-1984');
+        
+        // Remove active state from all buttons
+        themeBtns.forEach(b => b.classList.remove('active'));
+        
+        // Add active state to matched button
+        const activeBtn = document.querySelector(`.theme-btn[data-theme="${themeYear}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+        
+        // Apply new theme if not 1983
+        if (themeYear !== '1983') {
+            document.body.classList.add(`theme-${themeYear}`);
+        }
+        
+        // Save theme to localStorage
+        localStorage.setItem('st_theme', themeYear);
+        
+        // Dispatch event to dynamically redraw the Fuzzy Canvas Logo with new styles
+        document.dispatchEvent(new Event('themeChanged'));
+    };
+
+    // Check for saved theme in localStorage on load
+    const savedTheme = localStorage.getItem('st_theme') || '1983';
+    applyTheme(savedTheme);
+
+    themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme')));
+    });
+
+    // Background Music Logic
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    if (bgMusic && musicToggle) {
+        bgMusic.volume = 0.4;
+        
+        const savedTime = sessionStorage.getItem('st_music_time');
+        
+        if (savedTime) bgMusic.currentTime = parseFloat(savedTime);
+
+        window.addEventListener('beforeunload', () => {
+            sessionStorage.setItem('st_music_time', bgMusic.currentTime);
+        });
+
+        const playAudio = () => {
+            bgMusic.play().then(() => {
+                musicToggle.classList.add('playing');
+            }).catch(() => {
+                musicToggle.classList.remove('playing');
+            });
+        };
+
+        playAudio();
+
+        musicToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                playAudio();
+            } else {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+            }
+        });
+    }
+
+});
+    </script>
+</body>
+</html>

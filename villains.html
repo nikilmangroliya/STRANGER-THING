@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villains Archive - Stranger Things</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Syne', sans-serif;
+            background-color: #0d0d0d;
+            color: #f2f0e9;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Lenis Base Styles */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        
+        .nav-bar {
+            padding: clamp(1.5rem, 4vw, 2rem) clamp(1.5rem, 5vw, 4rem);
+            width: 100%;
+        }
+        
+        .back-btn {
+            font-family: 'Syne', sans-serif;
+            display: inline-block;
+            padding: 0.75rem clamp(1rem, 3vw, 2rem);
+            border: 1px solid #c5a358;
+            background-color: #c5a358;
+            color: #0d0d0d;
+            text-decoration: none;
+            font-size: clamp(0.75rem, 2vw, 0.875rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: transparent;
+            color: #c5a358;
+        }
+
+        .gallery-section {
+            flex-grow: 1;
+            padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) clamp(4rem, 10vw, 8rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: clamp(3rem, 8vw, 5rem);
+            width: 100%;
+        }
+
+        .accent-mono {
+            font-family: 'Syne', sans-serif;
+            color: #c5a358;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: clamp(1rem, 3vw, 2rem);
+            display: block;
+        }
+
+        .chapter-num {
+            font-family: 'Syne', sans-serif;
+            color: #c5a358;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .gallery-title {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-top: 1rem;
+        }
+        
+        /* Interactive Card Stack */
+        .stack-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stack-container {
+            position: relative;
+            width: 100%;
+            /* Uses viewport width for mobile, capping out at 320px for desktop */
+            max-width: min(85vw, 320px); 
+            /* Swaps fixed height for an aspect ratio to keep polaroids proportional */
+            aspect-ratio: 3/4;
+            min-height: 340px; 
+            margin: 0 auto;
+            z-index: 10;
+            perspective: 1000px;
+        }
+
+        .stack-card {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            /* Fluid padding to look good regardless of device size */
+            padding: clamp(0.75rem, 3vw, 1rem) clamp(0.75rem, 3vw, 1rem) clamp(3.5rem, 12vw, 4.5rem) clamp(0.75rem, 3vw, 1rem);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+            transform-origin: center bottom;
+            border-radius: 12px;
+            color: #f2f0e9;
+        }
+
+        .stack-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            -webkit-mask-image: radial-gradient(ellipse, black 60%, transparent 100%);
+            mask-image: radial-gradient(ellipse, black 60%, transparent 100%);
+        }
+
+        .stack-card .caption {
+            position: absolute;
+            bottom: clamp(1rem, 4vw, 1.5rem);
+            left: 0;
+            width: 100%;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-align: center;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+        }
+        
+        .instruction-text {
+            text-align: center; 
+            margin: clamp(2rem, 5vw, 3rem) auto 0; 
+            font-size: clamp(0.7rem, 2vw, 0.85rem); 
+            opacity: 0.6; 
+            color: #f2f0e9;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+        
+        /* Mouse Sparkles Canvas */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9998; 
+        }
+        
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            bottom: clamp(1.5rem, 4vw, 3rem);
+            right: clamp(1.5rem, 4vw, 3rem);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(13, 13, 13, 0.5);
+            border: 1px solid #c5a358;
+            color: #c5a358;
+            cursor: pointer;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .music-btn:hover {
+            background: #c5a358;
+            color: #0d0d0d;
+        }
+        .music-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .music-btn.playing .icon-play { display: none; }
+        .music-btn:not(.playing) .icon-pause { display: none; }
+    </style>
+</head>
+<body>
+    <canvas id="sparkle-canvas"></canvas>
+    <audio id="bg-music" loop src="assets/Kids.mp3"></audio>
+    <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <nav class="nav-bar">
+        <a href="index.html" class="back-btn">&larr; Return to Diary</a>
+    </nav>
+    <section class="gallery-section stack-section">
+        <div class="gallery-header">
+            <span class="accent-mono">CLASSIFIED FILES</span>
+            <h2 class="gallery-title">The Villains</h2>
+        </div>
+        <div class="stack-container" id="interactive-stack">
+            <div class="stack-card">
+                <img src="assets/demogorgon.jpg" alt="The Demogorgon">
+                <div class="caption">THE DEMOGORGON</div>
+            </div>
+            <div class="stack-card">
+                <img src="assets/mindflayer.jpg" alt="The Mind Flayer">
+                <div class="caption">THE MIND FLAYER</div>
+            </div>
+            <div class="stack-card">
+                <img src="assets/vecna.jpg" alt="Vecna">
+                <div class="caption">VECNA</div>
+            </div>
+        </div>
+        <p class="instruction-text">CLICK CARD TO CYCLE ARCHIVE</p>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stackContainer = document.getElementById('interactive-stack');
+            if (stackContainer) {
+                let stackCards = Array.from(stackContainer.querySelectorAll('.stack-card'));
+                
+                const updateStack = () => {
+                    stackCards.forEach((card, i) => {
+                        card.style.zIndex = stackCards.length - i;
+                        card.style.transform = `
+                            translateY(${i * 20}px) 
+                            scale(${1 - i * 0.05}) 
+                            rotate(${i % 2 === 0 ? i * 2 : -i * 2}deg)
+                        `;
+                        card.style.opacity = i < 3 ? 1 : 0;
+                    });
+                };
+                stackContainer.addEventListener('click', () => {
+                    if(stackCards.length === 0) return;
+                    const topCard = stackCards.shift();
+                    topCard.style.transform = 'translateY(-150px) rotate(-15deg) scale(1.05)';
+                    topCard.style.opacity = '0';
+                    setTimeout(() => { stackCards.push(topCard); updateStack(); }, 300);
+                });
+                updateStack();
+            }
+
+            // Initialize Lenis Smooth Scrolling
+        let lenis;
+            if (typeof Lenis !== 'undefined') {
+            lenis = new Lenis({
+                    lerp: 0.08,
+                    smoothWheel: true
+                });
+            
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+                lenis.on('scroll', ScrollTrigger.update);
+                gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+                gsap.ticker.lagSmoothing(0);
+            } else {
+                function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+                requestAnimationFrame(raf);
+            }
+        }
+
+        // Buttery Smooth Scroll Zoom
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.utils.toArray('.gallery-section').forEach(section => {
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 95%',
+                        end: 'bottom 5%',
+                        scrub: 1.5
+                    }
+                });
+                
+                tl.fromTo(section, 
+                    { scale: 0.85, opacity: 0.1 }, 
+                    { scale: 1, opacity: 1, ease: 'power1.inOut', duration: 1 }
+                )
+                .to({}, { duration: 1.5 })
+                .to(section, 
+                    { scale: 0.85, opacity: 0.1, ease: 'power1.inOut', duration: 1 }
+                );
+            });
+            }
+
+            // Mouse Sparkle Trail
+            const initMouseSparkles = () => {
+                const canvas = document.getElementById('sparkle-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let width, height;
+                
+                const resize = () => {
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = width;
+                    canvas.height = height;
+                };
+                window.addEventListener('resize', resize);
+                resize();
+
+                class TrailSparkle {
+                    constructor(x, y) {
+                        this.x = x;
+                        this.y = y;
+                    this.size = Math.random() * 0.8 + 0.2;
+                        this.speedX = (Math.random() - 0.5) * 1.5;
+                        this.speedY = (Math.random() - 0.5) * 1.5 - 0.5;
+                        this.life = 1;
+                        this.decay = Math.random() * 0.02 + 0.015;
+                        this.angle = Math.random() * Math.PI;
+                        this.rotSpeed = (Math.random() - 0.5) * 0.1;
+                        this.color = Math.random() > 0.5 ? '#c5a358' : '#f2f0e9';
+                    }
+                    update() {
+                        this.x += this.speedX;
+                        this.y += this.speedY;
+                        this.life -= this.decay;
+                        this.angle += this.rotSpeed;
+                    }
+                    draw() {
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, this.life);
+                        ctx.fillStyle = this.color;
+                        ctx.shadowBlur = 8;
+                        ctx.shadowColor = this.color;
+                        ctx.translate(this.x, this.y);
+                        ctx.rotate(this.angle);
+                        ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                const sparkles = [];
+                
+                const addSparkle = (x, y) => {
+                    sparkles.push(new TrailSparkle(x, y));
+                    if (Math.random() > 0.5) sparkles.push(new TrailSparkle(x + (Math.random() - 0.5) * 10, y + (Math.random() - 0.5) * 10));
+                };
+
+                window.addEventListener('mousemove', (e) => addSparkle(e.clientX, e.clientY));
+                window.addEventListener('touchmove', (e) => {
+                    if (e.touches.length > 0) addSparkle(e.touches[0].clientX, e.touches[0].clientY);
+                }, { passive: true });
+
+                function animate() {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = sparkles.length - 1; i >= 0; i--) {
+                        const s = sparkles[i];
+                        s.update();
+                        if (s.life <= 0) {
+                            sparkles.splice(i, 1);
+                        } else {
+                            s.draw();
+                        }
+                    }
+                    requestAnimationFrame(animate);
+                }
+                animate();
+            };
+            initMouseSparkles();
+
+            // Background Music Logic
+            const bgMusic = document.getElementById('bg-music');
+            const musicToggle = document.getElementById('music-toggle');
+            if (bgMusic && musicToggle) {
+                bgMusic.volume = 0.4;
+                
+                const savedTime = sessionStorage.getItem('st_music_time');
+                
+                if (savedTime) bgMusic.currentTime = parseFloat(savedTime);
+
+                window.addEventListener('beforeunload', () => {
+                    sessionStorage.setItem('st_music_time', bgMusic.currentTime);
+                });
+
+                const playAudio = () => {
+                    bgMusic.play().then(() => {
+                        musicToggle.classList.add('playing');
+                    }).catch(() => {
+                        musicToggle.classList.remove('playing');
+                    });
+                };
+
+                playAudio();
+
+                musicToggle.addEventListener('click', () => {
+                    if (bgMusic.paused) {
+                        playAudio();
+                    } else {
+                        bgMusic.pause();
+                        musicToggle.classList.remove('playing');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
