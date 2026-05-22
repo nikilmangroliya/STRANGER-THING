@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Editorial - Geological Mood</title>
+    <title>STRANGER THINGS BY _ NIKIL</title>
     <meta name="description" content="Luxury editorial UI, minimal and raw.">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,12 +145,12 @@ html.lenis, html.lenis body {
 }
 
 .headline {
-    font-size: clamp(2.5rem, 9vw, 9rem); 
+    font-size: clamp(2rem, 7vw, 6rem); 
     font-weight: 800;
     line-height: 0.95;
     text-transform: uppercase;
     margin-bottom: clamp(2rem, 5vw, 3rem);
-    color: var(--text-color);
+    color: var(--text-color, #ffffff);
     letter-spacing: -1px;
     text-shadow: 0 4px 24px rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.05);
     -webkit-box-reflect: below -5px linear-gradient(transparent 40%, rgba(0, 0, 0, 0.15));
@@ -159,25 +159,28 @@ html.lenis, html.lenis body {
 
 .headline .char {
     display: inline-block;
-    opacity: 0.5;
-    filter: blur(5px);
-    animation: fadeBlurIn 1.5s ease-out forwards, reflectFlip 4s infinite cubic-bezier(0.45, 0, 0.55, 1);
+    animation: reflectFlip 4s infinite linear;
     transform-style: preserve-3d;
 }
 
-@keyframes fadeBlurIn {
-    100% { opacity: 1; filter: blur(0); }
-}
-
 @keyframes reflectFlip {
-    0%, 20%, 100% { 
+    0%, 15% { 
         transform: rotateX(0deg); 
-        color: var(--text-color, #0d0d0d); 
+        color: var(--text-color, #ffffff); 
     }
-    50%, 70% { 
-        transform: rotateX(150deg) translateY(5px); 
+    35%, 50% { 
+        transform: rotateX(180deg) translateY(5px); 
         color: #b20710; 
         text-shadow: 0 0 15px rgba(178, 7, 16, 0.8);
+    }
+    70%, 85% { 
+        transform: rotateX(360deg) translateY(0); 
+        color: var(--accent-color, #c5a358); 
+        text-shadow: 0 0 15px var(--accent-color, rgba(197, 163, 88, 0.8));
+    }
+    100% { 
+        transform: rotateX(360deg); 
+        color: var(--text-color, #ffffff); 
     }
 }
 
@@ -862,12 +865,18 @@ html.lenis, html.lenis body {
    EASTER EGG ANIMATION STYLES (Mobile Perfect)
    ========================================= */
 
+.dice-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    margin-top: 3rem;
+}
+
 /* The glowing D20 Button */
 .dice-trigger {
-    margin-top: 3rem;
     width: 60px;
     height: 60px;
-    cursor: pointer;
     transition: transform 0.3s ease;
     animation: pulseGlow 2.5s infinite;
     border-radius: 50%;
@@ -883,9 +892,23 @@ html.lenis, html.lenis body {
 }
 
 @media (hover: hover) {
-    .dice-trigger:hover {
+    .dice-wrapper:hover .dice-trigger {
         transform: scale(1.15) rotate(15deg);
     }
+    .dice-wrapper:hover .dice-hint {
+        opacity: 1;
+    }
+}
+
+.dice-hint {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #b20710;
+    font-weight: 700;
+    margin-top: 1rem;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
 }
 
 /* CSS Screen Shake Animation */
@@ -1049,11 +1072,21 @@ html.lenis, html.lenis body {
 body.theme-1984 {
     --bg-color: linear-gradient(135deg, #ffffff 0%, #dbe2ea 100%);
     --text-color: #0d0d0d;
-    --accent-color: #00f0ff;
+    --accent-color: #ff0000;
     --glass-bg: rgba(0, 0, 0, 0.75) url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
     --glass-border: rgba(0, 0, 0, 0.2);
     --card-text-color: #f2f0e9;
     --glass-bg-hover: rgba(0, 0, 0, 0.65) url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+}
+
+body.theme-1985 {
+    --bg-color: linear-gradient(135deg, #111111 0%, #2b1b11 100%);
+    --text-color: #f2f0e9;
+    --accent-color: #ffa500;
+    --glass-bg: rgba(0, 0, 0, 0.6);
+    --glass-border: rgba(255, 165, 0, 0.3);
+    --card-text-color: #f2f0e9;
+    --glass-bg-hover: rgba(0, 0, 0, 0.8);
 }
 
 /* Smooth Theme Transitions */
@@ -1105,7 +1138,6 @@ body.theme-1984 .stack-card .caption {
     color: var(--accent-color) !important;
 }
 
-body[class*="theme-"] .headline,
 body[class*="theme-"] .content-wrapper:not(.flipped) .chapter-title,
 body[class*="theme-"] .content-wrapper:not(.flipped) .story-text,
 body[class*="theme-"] .nav-link,
@@ -1203,6 +1235,36 @@ body[class*="theme-"] .timeline-card svg {
 .music-btn svg { width: 20px; height: 20px; fill: currentColor; }
 .music-btn.playing .icon-play { display: none; }
 .music-btn:not(.playing) .icon-pause { display: none; }
+
+/* Back to Top Button */
+.btt-btn {
+    position: fixed;
+    bottom: calc(clamp(1.5rem, 4vw, 3rem) + 60px);
+    right: clamp(1.5rem, 4vw, 3rem);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--glass-bg, rgba(13, 13, 13, 0.5));
+    border: 1px solid var(--accent-color, #c5a358);
+    color: var(--accent-color, #c5a358);
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+.btt-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.btt-btn:hover {
+    background: var(--accent-color, #c5a358);
+    color: var(--bg-color, #0d0d0d);
+}
+.btt-btn svg { width: 20px; height: 20px; }
+
     </style>
 </head>
 <body>
@@ -1211,9 +1273,17 @@ body[class*="theme-"] .timeline-card svg {
     <canvas id="sparkle-canvas"></canvas>
 
     <audio id="bg-music" loop src="assets/Kids.mp3"></audio>
+    <audio id="dice-sound" src="assets/dice.mp3" preload="auto"></audio>
     <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
         <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+
+    <button id="back-to-top" class="btt-btn" aria-label="Back to Top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
     </button>
 
     <div class="content-wrapper">
@@ -1230,28 +1300,32 @@ body[class*="theme-"] .timeline-card svg {
             </div>
         </nav>
 
+        <div class="social-bar">
+            <a href="https://www.instagram.com/nikilmangroliya_/" target="_blank">INSTAGRAM</a>
+            <a href="https://twitter.com/Stranger_Things" target="_blank">TWITTER</a>
+            <a href="https://www.youtube.com/@StrangerThings" target="_blank">YOUTUBE</a>
+        </div>
+
         <main class="editorial-grid scroll-zoom-section">
-            <div class="social-bar">
-                <a href="https://www.instagram.com/nikilmangroliya_/" target="_blank">INSTAGRAM</a>
-                <a href="https://twitter.com/Stranger_Things" target="_blank">TWITTER</a>
-                <a href="https://www.youtube.com/@StrangerThings" target="_blank">YOUTUBE</a>
-            </div>
             <div class="content-col">
                 <span class="accent-mono">IT'S STORY TIME</span>
                 <h1 class="headline">HAWKINS<br>DIARY</h1>
                 <span class="accent-mono">"Dare to chart the uncharted." — Hawklin's Expedition, by Nikil Mangroliya.</span>
                 
-                <div id="trigger-upside-down" class="dice-trigger" aria-label="Enter the Upside Down">
-                    <svg viewBox="0 0 100 100" width="100%" height="100%">
-                        <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="#1a1a1a" stroke="#b20710" stroke-width="3"/>
-                        <polygon points="50,5 50,45 10,25" fill="#2a2a2a" stroke="#b20710" stroke-width="2"/>
-                        <polygon points="50,5 90,25 50,45" fill="#222" stroke="#b20710" stroke-width="2"/>
-                        <polygon points="10,25 50,45 10,75" fill="#151515" stroke="#b20710" stroke-width="2"/>
-                        <polygon points="90,25 90,75 50,45" fill="#111" stroke="#b20710" stroke-width="2"/>
-                        <polygon points="10,75 50,95 50,45" fill="#0a0a0a" stroke="#b20710" stroke-width="2"/>
-                        <polygon points="90,75 50,95 50,45" fill="#050505" stroke="#b20710" stroke-width="2"/>
-                        <text x="50" y="56" fill="#b20710" font-size="24" font-family="'Syne', sans-serif" font-weight="800" text-anchor="middle">20</text>
-                    </svg>
+                <div id="trigger-upside-down" class="dice-wrapper" aria-label="Enter the Upside Down">
+                    <div class="dice-trigger">
+                        <svg viewBox="0 0 100 100" width="100%" height="100%">
+                            <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="#1a1a1a" stroke="#b20710" stroke-width="3"/>
+                            <polygon points="50,5 50,45 10,25" fill="#2a2a2a" stroke="#b20710" stroke-width="2"/>
+                            <polygon points="50,5 90,25 50,45" fill="#222" stroke="#b20710" stroke-width="2"/>
+                            <polygon points="10,25 50,45 10,75" fill="#151515" stroke="#b20710" stroke-width="2"/>
+                            <polygon points="90,25 90,75 50,45" fill="#111" stroke="#b20710" stroke-width="2"/>
+                            <polygon points="10,75 50,95 50,45" fill="#0a0a0a" stroke="#b20710" stroke-width="2"/>
+                            <polygon points="90,75 50,95 50,45" fill="#050505" stroke="#b20710" stroke-width="2"/>
+                            <text x="50" y="56" fill="#b20710" font-size="24" font-family="'Syne', sans-serif" font-weight="800" text-anchor="middle">20</text>
+                        </svg>
+                    </div>
+                    <span class="dice-hint">Click to Roll</span>
                 </div>
                 
             </div>
@@ -1471,7 +1545,7 @@ body[class*="theme-"] .timeline-card svg {
                         <span class="timeline-year">1985</span>
                         <h3 class="timeline-event">Starcourt</h3>
                         <p class="timeline-desc">A secret Soviet base beneath the new mall opens the gate once again, unleashing the Flayed.</p>
-                        <button class="theme-btn" style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">EXPIRED</button>
+                        <button class="theme-btn" data-theme="1985">ACTIVATE THEME</button>
                     </div>
                     <div class="timeline-card">
                         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c5a358" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;">
@@ -1786,7 +1860,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (part.toLowerCase().startsWith('<br')) return part;
             return part.split('').map(char => {
                 if (char.trim() === '') return char;
-                return `<span class="char" style="animation-delay: ${charIndex++ * 0.02}s">${char}</span>`;
+                return `<span class="char" style="animation-delay: ${charIndex++ * 0.15}s">${char}</span>`;
             }).join('');
         }).join('');
     }
@@ -2189,7 +2263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .call(() => document.body.classList.add('shake-active'))
         .to(".crack-overlay", { opacity: 1, duration: 0.1 })
         .to(".red-flash", { opacity: 1, duration: 0.3 }, "+=0.4")
-        .set(".content-wrapper", { rotation: 180 })
+        .set(".content-wrapper > main, .content-wrapper > section, .navbar, .social-bar, .staggered-menu, .hawkins-warning", { rotation: 180 })
         .call(() => document.querySelector('.content-wrapper').classList.add('flipped'))
         .set(".crack-overlay", { opacity: 0 })
         .call(() => document.body.classList.remove('shake-active'))
@@ -2219,9 +2293,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const triggerBtn = document.getElementById('trigger-upside-down');
     if (triggerBtn) {
+        let isRolling = false;
         triggerBtn.addEventListener('click', () => {
-            if (!document.querySelector('.content-wrapper').classList.contains('flipped')) {
-                enterTimeline.restart();
+            if (!document.querySelector('.content-wrapper').classList.contains('flipped') && !isRolling) {
+                
+                // Auto-start music upon user interaction
+                const bgMusic = document.getElementById('bg-music');
+                const musicToggle = document.getElementById('music-toggle');
+                if (bgMusic && bgMusic.paused) {
+                    bgMusic.play().then(() => {
+                        if (musicToggle) musicToggle.classList.add('playing');
+                    }).catch(() => {});
+                }
+
+                // Play Dice Roll Sound
+                const diceSound = document.getElementById('dice-sound');
+                if (diceSound) {
+                    diceSound.currentTime = 0;
+                    diceSound.play().catch(() => {});
+                }
+
+                isRolling = true;
+                const diceSvg = triggerBtn.querySelector('svg');
+                const diceText = triggerBtn.querySelector('text');
+                const hintText = triggerBtn.querySelector('.dice-hint');
+                
+                if (hintText) hintText.textContent = "ROLLING...";
+                
+                // GSAP SVG Spin
+                gsap.to(diceSvg, {
+                    rotation: "+=1080",
+                    transformOrigin: "50% 50%",
+                    duration: 1.5,
+                    ease: "power3.out"
+                });
+                
+                // Number Cycle
+                let rollInterval = setInterval(() => {
+                    diceText.textContent = Math.floor(Math.random() * 20) + 1;
+                }, 50);
+                
+                // Finalize Roll
+                setTimeout(() => {
+                    clearInterval(rollInterval);
+                    diceText.textContent = "1"; // Critical Fail!
+                    if (hintText) hintText.textContent = "CRITICAL FAIL";
+                    
+                    setTimeout(() => {
+                        enterTimeline.restart();
+                        isRolling = false;
+                        if (hintText) hintText.textContent = "Click to Roll";
+                    }, 800);
+                }, 1500);
             }
         });
     }
@@ -2235,8 +2358,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeBtns = document.querySelectorAll('.theme-btn');
     
     const applyTheme = (themeYear) => {
+        if (!themeYear) return;
         // Remove all existing theme classes
         document.body.classList.remove('theme-1984');
+        document.body.classList.remove('theme-1985');
         
         // Remove active state from all buttons
         themeBtns.forEach(b => b.classList.remove('active'));
@@ -2295,6 +2420,26 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 bgMusic.pause();
                 musicToggle.classList.remove('playing');
+            }
+        });
+    }
+
+    // Back to Top Logic
+    const bttBtn = document.getElementById('back-to-top');
+    if (bttBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > window.innerHeight / 2) {
+                bttBtn.classList.add('visible');
+            } else {
+                bttBtn.classList.remove('visible');
+            }
+        });
+
+        bttBtn.addEventListener('click', () => {
+            if (typeof lenis !== 'undefined' && lenis) {
+                lenis.scrollTo(0, { duration: 1.5 });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         });
     }
